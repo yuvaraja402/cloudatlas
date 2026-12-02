@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f7f9" />
+    <meta name="description" content="Explore the cloud regions and infrastructure behind modern platforms." />
+    <title>cloudAtlas — Cloud infrastructure, mapped</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#top" aria-label="cloudAtlas home">
+          <span class="brand-mark"><span></span><span></span><span></span><span></span></span>
+          <span>cloud<span class="brand-light">Atlas</span></span>
+        </a>
+        <div class="workspace-label">WORKSPACE</div>
+        <button class="workspace-switcher"><span class="workspace-icon">C</span><span><b>ClickHouse</b><small>Infrastructure map</small></span><span class="chevron">⌄</span></button>
+        <div class="nav-label">EXPLORE</div>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a class="nav-item active" href="#overview"><span class="nav-icon">◉</span>Global overview</a>
+          <a class="nav-item" href="#regions"><span class="nav-icon">⌖</span>Cloud regions<span class="nav-count">42</span></a>
+          <a class="nav-item" href="#stack"><span class="nav-icon">◇</span>Technology stack</a>
+          <a class="nav-item" href="#signals"><span class="nav-icon">↗</span>Signals &amp; trends</a>
+        </nav>
+        <div class="nav-label saved-label">SAVED VIEWS <button class="add-view" aria-label="Add saved view">+</button></div>
+        <a class="nav-item saved-view" href="#overview"><span class="saved-dot dot-blue"></span>Multi-cloud footprint</a>
+        <a class="nav-item saved-view" href="#regions"><span class="saved-dot dot-green"></span>Asia Pacific</a>
+        <div class="sidebar-bottom">
+          <div class="data-status"><span class="status-pulse"></span><span><b>Demo dataset</b><small>Sources: cloud + CNCF</small></span><span class="sync-arrow">✦</span></div>
+          <button class="profile"><span class="avatar">Y</span><span><b>Yuvaraja</b><small>Personal workspace</small></span><span class="chevron">···</span></button>
+        </div>
+      </aside>
+
+      <main class="main-content" id="top">
+        <header class="topbar">
+          <div class="breadcrumbs"><span>ClickHouse</span><span class="crumb-divider">/</span><b>Global overview</b></div>
+          <div class="top-actions"><span class="updated"><span class="live-dot"></span>Interactive concept preview</span><button class="icon-button" aria-label="Notifications">♧<i></i></button><button class="help-button">? <span>Help</span></button></div>
+        </header>
+        <div class="content-wrap" id="overview">
+          <section class="page-heading">
+            <div><div class="eyebrow"><span class="eyebrow-line"></span>INFRASTRUCTURE INTELLIGENCE <span class="preview-badge">CONCEPT PREVIEW</span></div><h1>Cloud footprint, <span>mapped.</span></h1><p class="subtitle">Explore public cloud regions alongside the cloud native projects that power modern platforms.</p></div>
+            <div class="heading-actions"><button class="button button-quiet" id="share-view"><span class="share-icon">↗</span> Share view</button><button class="button button-primary" id="export-report"><span>↓</span> Export report</button></div>
+          </section>
+
+          <section class="metric-grid" aria-label="Cloud footprint summary">
+            <article class="metric-card"><div class="metric-top"><span class="metric-label">CLOUD REGIONS</span><span class="metric-symbol symbol-indigo">⌖</span></div><div class="metric-value">42<span class="metric-context"> across 3 providers</span></div><div class="metric-foot"><span class="trend-up">↗ 6.2%</span><span>from last quarter</span><div class="sparkline spark-indigo"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></article>
+            <article class="metric-card"><div class="metric-top"><span class="metric-label">CNCF PROJECTS</span><span class="metric-symbol symbol-green">◇</span></div><div class="metric-value">18<span class="metric-context"> in the stack</span></div><div class="metric-foot"><span class="trend-up">↗ 3 added</span><span>this year</span><div class="sparkline spark-green"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></article>
+            <article class="metric-card"><div class="metric-top"><span class="metric-label">AVAILABILITY ZONES</span><span class="metric-symbol symbol-amber">◎</span></div><div class="metric-value">126<span class="metric-context"> mapped zones</span></div><div class="metric-foot"><span class="trend-neutral">Across 19</span><span>geographic areas</span><div class="sparkline spark-amber"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></article>
+            <article class="metric-card metric-highlight"><div class="metric-top"><span class="metric-label">GLOBAL REACH</span><span class="metric-symbol symbol-purple">◎</span></div><div class="metric-value">6<span class="metric-context"> continents</span></div><div class="metric-foot"><span class="reach-bar"><i></i></span><span class="reach-caption">Coverage across the globe</span></div></article>
+          </section>
+
+          <section class="map-card" id="regions">
+            <div class="card-heading map-heading">
+              <div><div class="section-kicker">REGION EXPLORER</div><h2>Infrastructure around the world</h2><p>Explore cloud regions and the technologies running in each location.</p></div>
+              <div class="map-toolbar"><label class="search-box"><span>⌕</span><input type="search" id="region-search" placeholder="Search regions..." aria-label="Search regions" /><kbd>⌘ K</kbd></label><button class="map-menu" id="map-menu" aria-label="Map options">···</button></div>
+            </div>
+            <div class="map-layout">
+              <div class="map-pane">
+                <div class="map-filters" role="group" aria-label="Filter cloud providers">
+                  <button class="provider-filter selected" data-provider="all"><span class="filter-check">✓</span> All providers <span class="filter-total">42</span></button>
+                  <button class="provider-filter selected" data-provider="aws"><span class="provider-dot aws"></span> AWS <span class="filter-total">21</span></button>
+                  <button class="provider-filter selected" data-provider="gcp"><span class="provider-dot gcp"></span> Google Cloud <span class="filter-total">12</span></button>
+                  <button class="provider-filter selected" data-provider="azure"><span class="provider-dot azure"></span> Azure <span class="filter-total">9</span></button>
+                </div>
+                <div class="map-canvas" id="map-canvas" aria-label="Map of cloud regions">
+                  <div class="map-graticule"></div>
+                  <svg class="world-svg" viewBox="0 0 1000 500" preserveAspectRatio="none" role="img" aria-label="Stylized world map">
+                    <defs><linearGradient id="land" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#e7ebf2"/><stop offset="1" stop-color="#dce3ee"/></linearGradient></defs>
+                    <g fill="url(#land)" stroke="#f8f9fb" stroke-width="2.2" stroke-linejoin="round">
+                      <path d="M103 96 138 72 183 69 209 83 224 78 254 92 278 95 294 111 282 126 260 129 255 145 238 151 231 168 215 173 210 194 194 207 188 232 175 253 171 281 157 302 143 291 140 270 125 254 119 230 107 217 111 193 100 172 107 152 94 129Z"/>
+                      <path d="M213 245 232 250 245 267 257 282 255 305 268 328 263 351 250 370 245 401 229 429 218 407 212 383 202 364 203 340 193 324 198 301 187 282 194 265Z"/>
+                      <path d="M420 107 444 94 475 100 492 91 513 99 535 89 558 99 576 91 596 101 617 98 636 113 658 109 677 120 698 119 717 132 737 130 758 143 778 140 800 153 823 153 843 171 867 170 889 185 910 196 903 209 879 210 859 201 840 208 817 197 800 203 782 194 760 202 740 192 722 199 701 191 683 204 667 196 648 208 631 197 613 202 600 188 581 192 569 176 547 181 532 167 514 172 497 159 478 164 459 150 440 152 427 137 408 130Z"/>
+                      <path d="M465 168 489 166 507 178 516 195 507 210 500 231 490 250 478 264 468 252 465 232 454 218 457 197Z"/>
+                      <path d="M527 215 546 205 566 211 579 226 574 242 562 255 550 246 535 244Z"/>
+                      <path d="M610 206 628 198 644 203 650 216 637 226 621 222Z"/>
+                      <path d="M692 215 716 211 740 219 758 233 768 253 761 274 751 293 743 316 728 334 713 319 708 298 696 284 692 263 680 244Z"/>
+                      <path d="M791 288 815 279 839 285 858 300 864 319 851 338 832 346 813 333 798 319Z"/>
+                      <path d="M857 156 870 151 880 158 874 169 862 169Z"/>
+                      <path d="M326 102 341 94 354 100 351 113 337 117Z"/>
+                    </g>
+                    <g class="map-labels"><text x="156" y="164">NORTH AMERICA</text><text x="226" y="332">SOUTH AMERICA</text><text x="474" y="138">EUROPE</text><text x="526" y="224">AFRICA</text><text x="677" y="177">ASIA PACIFIC</text><text x="756" y="321">OCEANIA</text></g>
+                  </svg>
+                  <div class="region-markers" id="region-markers"></div>
+                  <div class="map-scale"><span></span> 500 km</div>
+                  <div class="map-caption"><span class="legend-diamond">◇</span> <span>42 mapped regions</span><span class="caption-divider"></span><span>Sample region data</span></div>
+                </div>
+              </div>
+              <aside class="region-detail" id="region-detail">
+                <div class="detail-empty"><div class="detail-globe">⌖</div><h3>Choose a region</h3><p>Select a marker on the map to explore its cloud availability and infrastructure stack.</p><div class="detail-hint"><span>↖</span> Start anywhere on the map</div></div>
+                <div class="detail-content" id="detail-content" hidden></div>
+                <div class="provider-legend"><div class="legend-title">PROVIDER LEGEND</div><div><span class="provider-dot aws"></span>AWS<span class="legend-code">AMAZON</span></div><div><span class="provider-dot gcp"></span>Google Cloud<span class="legend-code">GOOGLE</span></div><div><span class="provider-dot azure"></span>Microsoft Azure<span class="legend-code">MICROSOFT</span></div></div>
+              </aside>
+            </div>
+          </section>
+
+          <section class="lower-grid" id="stack">
+            <article class="panel stack-panel"><div class="panel-heading"><div><div class="section-kicker">TECHNOLOGY STACK</div><h2>CNCF projects in the picture</h2></div><button class="text-link" id="view-stack">View all <span>→</span></button></div><p class="panel-subtitle">Open source projects commonly used to build cloud native platforms.</p><div class="project-list" id="project-list">
+                <div class="project-row"><span class="project-logo logo-k">K</span><span class="project-name"><b>Kubernetes</b><small>Container orchestration</small></span><span class="project-level graduated">GRADUATED</span><span class="project-region-count">42 regions</span></div>
+                <div class="project-row"><span class="project-logo logo-p">P</span><span class="project-name"><b>Prometheus</b><small>Monitoring &amp; alerting</small></span><span class="project-level graduated">GRADUATED</span><span class="project-region-count">38 regions</span></div>
+                <div class="project-row"><span class="project-logo logo-e">e</span><span class="project-name"><b>etcd</b><small>Distributed key-value store</small></span><span class="project-level graduated">GRADUATED</span><span class="project-region-count">35 regions</span></div>
+                <div class="project-row"><span class="project-logo logo-o">O</span><span class="project-name"><b>OpenTelemetry</b><small>Observability framework</small></span><span class="project-level incubating">INCUBATING</span><span class="project-region-count">29 regions</span></div>
+              </div></article>
+            <article class="panel signals-panel" id="signals"><div class="panel-heading"><div><div class="section-kicker">PLATFORM SIGNALS</div><h2>Built for resilience</h2></div><span class="signal-icon">↗</span></div><p class="panel-subtitle">Illustrative patterns for a multi cloud, multi region platform.</p><div class="signal-card"><span class="signal-number">01</span><div><b>Geographic diversity</b><p>A broad regional footprint can support low latency access around the world.</p></div></div><div class="signal-card"><span class="signal-number">02</span><div><b>Multi cloud optionality</b><p>Three major cloud providers create flexibility in placement and capacity.</p></div></div><div class="signal-card"><span class="signal-number">03</span><div><b>Cloud native foundations</b><p>Kubernetes and observability projects form a visible platform layer.</p></div></div><div class="signal-note"><span>✦</span> Sample project and region data for this concept preview.</div></article>
+          </section>
+          <footer class="page-footer"><span>cloudAtlas <span class="footer-separator">·</span> Map the infrastructure behind the internet.</span><span>Illustrative data for product exploration <span class="footer-separator">·</span> <a href="#top">Back to top ↑</a></span></footer>
+        </div>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
