@@ -1,86 +1,115 @@
+const providers = {aws:'AWS',gcp:'Google Cloud',azure:'Microsoft Azure',ibm:'IBM Cloud'};
+const catalogs={aws:'https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html',gcp:'https://docs.cloud.google.com/compute/docs/regions-zones',azure:'https://learn.microsoft.com/en-us/azure/reliability/regions-list',ibm:'https://cloud.ibm.com/docs/overview?topic=overview-locations'};
 const regions = [
-  {id:'us-east-1',name:'US East (N. Virginia)',city:'Ashburn, Virginia, United States',provider:'aws',lat:39.04,lon:-77.49,zones:6,workloads:24,latency:42,alerts:1,health:'watch'},
-  {id:'us-west-2',name:'US West (Oregon)',city:'Oregon, United States · approximate map point',provider:'aws',lat:45.6,lon:-120.7,zones:4,workloads:13,latency:38,alerts:0,health:'healthy'},
-  {id:'us-west2',name:'Los Angeles',city:'Los Angeles, California, United States',provider:'gcp',lat:34.05,lon:-118.25,zones:3,workloads:9,latency:48,alerts:0,health:'healthy'},
-  {id:'ca-central-1',name:'Canada (Central)',city:'Montréal area, Canada · approximate map point',provider:'aws',lat:45.5,lon:-73.6,zones:3,workloads:8,latency:35,alerts:0,health:'healthy'},
-  {id:'northamerica-northeast2',name:'Toronto',city:'Toronto, Canada',provider:'gcp',lat:43.65,lon:-79.38,zones:3,workloads:8,latency:37,alerts:0,health:'healthy'},
-  {id:'sa-east-1',name:'South America (São Paulo)',city:'São Paulo, Brazil · approximate map point',provider:'aws',lat:-23.55,lon:-46.63,zones:3,workloads:6,latency:82,alerts:0,health:'healthy',cluster:'sao-paulo'},
-  {id:'eu-west-1',name:'Europe (Ireland)',city:'Ireland · approximate map point',provider:'aws',lat:53.35,lon:-6.25,zones:3,workloads:11,latency:51,alerts:0,health:'healthy'},
-  {id:'europe-west4',name:'Netherlands',city:'Eemshaven, Netherlands',provider:'gcp',lat:53.4,lon:6.8,zones:3,workloads:7,latency:43,alerts:0,health:'healthy',cluster:'netherlands'},
-  {id:'westeurope',name:'West Europe',city:'Netherlands · approximate map point',provider:'azure',lat:52.37,lon:4.9,zones:3,workloads:8,latency:47,alerts:0,health:'healthy',cluster:'netherlands'},
-  {id:'eu-central-1',name:'Europe (Frankfurt)',city:'Frankfurt, Germany',provider:'aws',lat:50.11,lon:8.68,zones:3,workloads:12,latency:186,alerts:2,health:'watch'},
-  {id:'me-central-1',name:'Middle East (UAE)',city:'United Arab Emirates · approximate map point',provider:'aws',lat:24.45,lon:54.65,zones:3,workloads:5,latency:74,alerts:0,health:'healthy'},
-  {id:'asia-south1',name:'Mumbai',city:'Mumbai, India',provider:'gcp',lat:19.08,lon:72.88,zones:3,workloads:7,latency:69,alerts:0,health:'healthy'},
-  {id:'ap-southeast-1',name:'Asia Pacific (Singapore)',city:'Singapore',provider:'aws',lat:1.35,lon:103.82,zones:3,workloads:10,latency:91,alerts:0,health:'watch'},
-  {id:'asia-east1',name:'Taiwan',city:'Changhua County, Taiwan',provider:'gcp',lat:24.07,lon:120.54,zones:3,workloads:6,latency:55,alerts:0,health:'healthy'},
-  {id:'japaneast',name:'Japan East',city:'Tokyo, Saitama, Japan',provider:'azure',lat:35.68,lon:139.69,zones:3,workloads:8,latency:41,alerts:0,health:'healthy',cluster:'tokyo'},
-  {id:'ap-northeast-1',name:'Asia Pacific (Tokyo)',city:'Tokyo, Japan · approximate map point',provider:'aws',lat:35.68,lon:139.75,zones:4,workloads:11,latency:39,alerts:0,health:'healthy',cluster:'tokyo'},
-  {id:'ap-southeast-2',name:'Asia Pacific (Sydney)',city:'Sydney, Australia · approximate map point',provider:'aws',lat:-33.87,lon:151.2,zones:3,workloads:9,latency:63,alerts:0,health:'healthy',cluster:'sydney'},
-  {id:'australiaeast',name:'Australia East',city:'New South Wales, Australia',provider:'azure',lat:-33.87,lon:151.2,zones:3,workloads:7,latency:66,alerts:0,health:'healthy',cluster:'sydney'},
-  {id:'southamerica-east1',name:'São Paulo',city:'Osasco, Brazil',provider:'gcp',lat:-23.53,lon:-46.78,zones:3,workloads:6,latency:88,alerts:0,health:'healthy',cluster:'sao-paulo'},
-  {id:'af-south-1',name:'Africa (Cape Town)',city:'Cape Town, South Africa · approximate map point',provider:'aws',lat:-33.92,lon:18.42,zones:3,workloads:5,latency:96,alerts:0,health:'healthy'},
-  {id:'africa-south1',name:'Johannesburg',city:'Johannesburg, South Africa',provider:'gcp',lat:-26.2,lon:28.04,zones:3,workloads:5,latency:91,alerts:0,health:'healthy'},
-  {id:'southafricanorth',name:'South Africa North',city:'Johannesburg, South Africa',provider:'azure',lat:-26.2,lon:28.04,zones:3,workloads:5,latency:93,alerts:0,health:'healthy'}
+  // AWS
+  {provider:'aws',id:'us-east-1',name:'US East (N. Virginia)',place:'Ashburn, Virginia',area:'North America',lat:39.04,lon:-77.49,cluster:'ashburn',health:'watch'},
+  {provider:'aws',id:'us-west-2',name:'US West (Oregon)',place:'Oregon',area:'North America',lat:45.6,lon:-120.7,health:'healthy'},
+  {provider:'aws',id:'ca-west-1',name:'Canada West (Calgary)',place:'Calgary, Alberta',area:'North America',lat:51.05,lon:-114.07,health:'healthy'},
+  {provider:'aws',id:'sa-east-1',name:'South America (São Paulo)',place:'São Paulo, Brazil',area:'South America',lat:-23.55,lon:-46.63,cluster:'sao-paulo',health:'healthy'},
+  {provider:'aws',id:'eu-west-1',name:'Europe (Ireland)',place:'Ireland',area:'EMEA',lat:53.35,lon:-6.25,health:'healthy'},
+  {provider:'aws',id:'eu-central-2',name:'Europe (Zurich)',place:'Zurich, Switzerland',area:'EMEA',lat:47.38,lon:8.54,health:'healthy'},
+  {provider:'aws',id:'af-south-1',name:'Africa (Cape Town)',place:'Cape Town, South Africa',area:'EMEA',lat:-33.92,lon:18.42,health:'healthy'},
+  {provider:'aws',id:'ap-southeast-1',name:'Asia Pacific (Singapore)',place:'Singapore',area:'Asia',lat:1.35,lon:103.82,health:'watch'},
+  {provider:'aws',id:'ap-south-1',name:'Asia Pacific (Mumbai)',place:'Mumbai, India',area:'Asia',lat:19.08,lon:72.88,health:'healthy'},
+  {provider:'aws',id:'ap-southeast-7',name:'Asia Pacific (Thailand)',place:'Bangkok, Thailand',area:'Asia',lat:13.76,lon:100.5,health:'healthy'},
+  {provider:'aws',id:'ap-southeast-2',name:'Asia Pacific (Sydney)',place:'Sydney, Australia',area:'Oceania',lat:-33.87,lon:151.2,cluster:'sydney',health:'watch'},
+  {provider:'aws',id:'ap-southeast-4',name:'Asia Pacific (Melbourne)',place:'Melbourne, Australia',area:'Oceania',lat:-37.81,lon:144.96,cluster:'melbourne',health:'healthy'},
+  {provider:'aws',id:'ap-southeast-6',name:'Asia Pacific (New Zealand)',place:'Auckland, New Zealand',area:'Oceania',lat:-36.85,lon:174.76,cluster:'auckland',health:'healthy'},
+  // Google Cloud
+  {provider:'gcp',id:'us-central1',name:'Council Bluffs, Iowa',place:'Council Bluffs, Iowa',area:'North America',lat:41.26,lon:-95.86,health:'healthy'},
+  {provider:'gcp',id:'us-west2',name:'Los Angeles, California',place:'Los Angeles, California',area:'North America',lat:34.05,lon:-118.25,health:'healthy'},
+  {provider:'gcp',id:'northamerica-south1',name:'Querétaro, Mexico',place:'Querétaro, Mexico',area:'North America',lat:20.59,lon:-100.39,health:'healthy'},
+  {provider:'gcp',id:'southamerica-east1',name:'São Paulo, Brazil',place:'Osasco, São Paulo, Brazil',area:'South America',lat:-23.53,lon:-46.78,cluster:'sao-paulo',health:'watch'},
+  {provider:'gcp',id:'southamerica-west1',name:'Santiago, Chile',place:'Santiago, Chile',area:'South America',lat:-33.45,lon:-70.67,cluster:'santiago',health:'healthy'},
+  {provider:'gcp',id:'europe-west1',name:'Belgium',place:'St. Ghislain, Belgium',area:'EMEA',lat:50.45,lon:3.82,health:'healthy'},
+  {provider:'gcp',id:'europe-central2',name:'Warsaw, Poland',place:'Warsaw, Poland',area:'EMEA',lat:52.23,lon:21.01,health:'healthy'},
+  {provider:'gcp',id:'europe-southwest1',name:'Madrid, Spain',place:'Madrid, Spain',area:'EMEA',lat:40.42,lon:-3.7,cluster:'madrid',health:'healthy'},
+  {provider:'gcp',id:'asia-east1',name:'Taiwan',place:'Changhua County, Taiwan',area:'Asia',lat:24.07,lon:120.54,health:'healthy'},
+  {provider:'gcp',id:'asia-south2',name:'Delhi, India',place:'Delhi, India',area:'Asia',lat:28.61,lon:77.21,health:'watch'},
+  {provider:'gcp',id:'asia-southeast2',name:'Jakarta, Indonesia',place:'Jakarta, Indonesia',area:'Asia',lat:-6.2,lon:106.85,health:'healthy'},
+  {provider:'gcp',id:'australia-southeast1',name:'Sydney, Australia',place:'Sydney, Australia',area:'Oceania',lat:-33.87,lon:151.2,cluster:'sydney',health:'healthy'},
+  {provider:'gcp',id:'australia-southeast2',name:'Melbourne, Australia',place:'Melbourne, Australia',area:'Oceania',lat:-37.81,lon:144.96,cluster:'melbourne',health:'healthy'},
+  // Microsoft Azure
+  {provider:'azure',id:'northcentralus',name:'North Central US',place:'Illinois, United States',area:'North America',lat:41.88,lon:-87.63,health:'healthy'},
+  {provider:'azure',id:'westus3',name:'West US 3',place:'Phoenix, Arizona',area:'North America',lat:33.45,lon:-112.07,health:'healthy'},
+  {provider:'azure',id:'canadaeast',name:'Canada East',place:'Quebec, Canada',area:'North America',lat:46.81,lon:-71.21,health:'healthy'},
+  {provider:'azure',id:'brazilsouth',name:'Brazil South',place:'São Paulo State, Brazil',area:'South America',lat:-23.55,lon:-46.63,cluster:'sao-paulo',health:'healthy'},
+  {provider:'azure',id:'brazilsoutheast',name:'Brazil Southeast',place:'Rio de Janeiro, Brazil · restricted access',area:'South America',lat:-22.91,lon:-43.2,cluster:'rio',health:'watch'},
+  {provider:'azure',id:'chilecentral',name:'Chile Central',place:'Santiago, Chile',area:'South America',lat:-33.45,lon:-70.67,cluster:'santiago',health:'healthy'},
+  {provider:'azure',id:'norwayeast',name:'Norway East',place:'Norway',area:'EMEA',lat:59.91,lon:10.75,health:'healthy'},
+  {provider:'azure',id:'italynorth',name:'Italy North',place:'Milan, Italy',area:'EMEA',lat:45.46,lon:9.19,health:'healthy'},
+  {provider:'azure',id:'swedencentral',name:'Sweden Central',place:'Gävle, Sweden',area:'EMEA',lat:60.67,lon:17.14,health:'healthy'},
+  {provider:'azure',id:'japaneast',name:'Japan East',place:'Tokyo, Saitama, Japan',area:'Asia',lat:35.68,lon:139.69,cluster:'tokyo',health:'healthy'},
+  {provider:'azure',id:'koreacentral',name:'Korea Central',place:'Seoul, South Korea',area:'Asia',lat:37.57,lon:126.98,health:'healthy'},
+  {provider:'azure',id:'centralindia',name:'Central India',place:'Pune, India',area:'Asia',lat:18.52,lon:73.86,health:'watch'},
+  {provider:'azure',id:'australiaeast',name:'Australia East',place:'New South Wales, Australia',area:'Oceania',lat:-33.87,lon:151.2,cluster:'sydney',health:'healthy'},
+  {provider:'azure',id:'australiasoutheast',name:'Australia Southeast',place:'Victoria, Australia',area:'Oceania',lat:-37.81,lon:144.96,cluster:'melbourne',health:'healthy'},
+  {provider:'azure',id:'newzealandnorth',name:'New Zealand North',place:'Auckland, New Zealand',area:'Oceania',lat:-36.85,lon:174.76,cluster:'auckland',health:'healthy'},
+  // IBM Cloud
+  {provider:'ibm',id:'us-south',name:'Dallas',place:'Dallas, Texas',area:'North America',lat:32.78,lon:-96.8,health:'healthy'},
+  {provider:'ibm',id:'us-east',name:'Washington DC',place:'Washington, DC',area:'North America',lat:38.91,lon:-77.04,health:'healthy'},
+  {provider:'ibm',id:'ca-mon',name:'Montreal',place:'Montréal, Quebec',area:'North America',lat:45.5,lon:-73.57,health:'watch'},
+  {provider:'ibm',id:'br-sao',name:'Sao Paulo',place:'São Paulo, Brazil',area:'South America',lat:-23.55,lon:-46.63,cluster:'sao-paulo',health:'healthy'},
+  {provider:'ibm',id:'eu-de',name:'Frankfurt',place:'Frankfurt, Germany',area:'EMEA',lat:50.11,lon:8.68,health:'healthy'},
+  {provider:'ibm',id:'eu-gb',name:'London',place:'London, United Kingdom',area:'EMEA',lat:51.51,lon:-0.12,cluster:'london',health:'healthy'},
+  {provider:'ibm',id:'eu-es',name:'Madrid',place:'Madrid, Spain',area:'EMEA',lat:40.42,lon:-3.7,cluster:'madrid',health:'healthy'},
+  {provider:'ibm',id:'jp-tok',name:'Tokyo',place:'Tokyo, Japan',area:'Asia',lat:35.68,lon:139.69,cluster:'tokyo',health:'healthy'},
+  {provider:'ibm',id:'jp-osa',name:'Osaka',place:'Osaka, Japan',area:'Asia',lat:34.69,lon:135.5,health:'healthy'},
+  {provider:'ibm',id:'in-che',name:'Chennai - Airtel',place:'Chennai, India',area:'Asia',lat:13.08,lon:80.27,health:'healthy'},
+  {provider:'ibm',id:'au-syd',name:'Sydney',place:'Sydney, Australia',area:'Oceania',lat:-33.87,lon:151.2,cluster:'sydney',health:'healthy'}
 ];
-const pillars = [
-  {name:'Operational excellence',key:'operations'}, {name:'Security',key:'security'}, {name:'Reliability',key:'reliability'},
-  {name:'Performance efficiency',key:'performance'}, {name:'Cost optimization',key:'cost'}, {name:'Sustainability',key:'sustainability'}
+const areas=['North America','South America','EMEA','Asia','Oceania'];
+const pillars=['Operational excellence','Security','Reliability','Performance efficiency','Cost optimization','Sustainability'];
+const posture={aws:[84,91,88,79,74,68],gcp:[78,86,83,88,81,80],azure:[82,89,81,78,79,73],ibm:[80,87,85,81,77,75]};
+const incidents=[
+  {provider:'aws',id:'us-east-1',severity:'P1',title:'Playback manifest latency',impact:'84,200 viewers',time:'4 min ago',log:'Origin read timeout · retry budget exceeded'},
+  {provider:'gcp',id:'europe-west1',severity:'P2',title:'Personalization queue delay',impact:'42,600 viewers',time:'12 min ago',log:'Consumer lag above 90s · Belgium'},
+  {provider:'azure',id:'japaneast',severity:'P2',title:'Catalog lookup errors',impact:'31,800 viewers',time:'19 min ago',log:'Connection pool saturation · Japan East'},
+  {provider:'ibm',id:'us-south',severity:'P3',title:'Playback event ingest lag',impact:'25,600 viewers',time:'27 min ago',log:'Batch flush delayed · Dallas'}
 ];
-const posture = {
-  aws:[84,91,88,79,74,68], gcp:[78,86,83,88,81,80], azure:[82,89,81,78,79,73]
-};
-const markers = document.querySelector('#region-markers');
-const detailContent = document.querySelector('#detail-content');
-const emptyDetail = document.querySelector('.detail-empty');
-const search = document.querySelector('#region-search');
-let providerFilter = 'all'; let query = ''; let selectedId = null;
-const providerNames = {aws:'Amazon Web Services',gcp:'Google Cloud',azure:'Microsoft Azure'};
-function mapPoint(region) { return {x:((region.lon+180)/360)*markers.clientWidth,y:((90-region.lat)/180)*markers.clientHeight}; }
-function visibleRegions() {
-  const allowed = providerFilter === 'all' ? ['aws','gcp','azure'] : providerFilter.split(',');
-  return regions.filter(r=>allowed.includes(r.provider)&&`${r.name} ${r.city} ${r.id}`.toLowerCase().includes(query));
-}
-function renderMarkers() {
-  markers.innerHTML=''; const visible=visibleRegions(); const clusters=new Map();
-  visible.forEach(region=>{const key=region.cluster||region.id;if(!clusters.has(key))clusters.set(key,[]);clusters.get(key).push(region);});
-  clusters.forEach(group=>{
-    const region=group.find(r=>r.id===selectedId)||group[0], point=mapPoint(region), button=document.createElement('button');
-    const isCluster=group.length>1; button.className=`marker ${isCluster?'cluster-marker':region.provider}${group.some(r=>r.health==='watch')?' needs-review':''}${group.some(r=>r.id===selectedId)?' selected':''}`;
-    button.style.left=`${point.x}px`;button.style.top=`${point.y}px`;
-    button.setAttribute('aria-label',isCluster?`${group.length} co-located cloud regions: ${group.map(r=>`${r.name}, ${providerNames[r.provider]}`).join('; ')}`:`${region.name}, ${providerNames[region.provider]}, ${region.health==='watch'?'needs review':'nominal'}`);
-    if(isCluster){button.innerHTML=`<span class="cluster-core">${group.map(r=>`<i class="provider-dot ${r.provider}"></i>`).join('')}</span><span class="marker-label">${group.map(r=>r.name).join(' · ')}</span>`;}
-    else button.innerHTML=`<span class="marker-core"></span><span class="marker-label">${region.name} · ${region.provider.toUpperCase()}</span>`;
-    button.addEventListener('click',()=>isCluster?showRegionChoices(group):selectRegion(region.id)); markers.append(button);
-  });
-  if(selectedId&&!visible.some(r=>r.id===selectedId))showEmptyDetail();
-}
-function showRegionChoices(group){
-  emptyDetail.hidden=true;detailContent.hidden=false;
-  detailContent.innerHTML=`<div class="detail-overline"><span>CO-LOCATED CLOUD REGIONS</span><span>${group.length} PROVIDERS</span></div><h3 class="detail-region-name">${group[0].cluster.replaceAll('-',' ').replace(/\b\w/g,c=>c.toUpperCase())}</h3><div class="detail-location">Exact provider positions retained; choose a region to inspect its sample signals.</div><div class="region-choice-list">${group.map(r=>`<button class="region-choice" data-region="${r.id}"><span class="provider-dot ${r.provider}"></span><span><b>${r.name}</b><small>${r.id} · ${providerNames[r.provider]}</small></span><span>→</span></button>`).join('')}</div>`;
-  detailContent.querySelectorAll('[data-region]').forEach(b=>b.addEventListener('click',()=>selectRegion(b.dataset.region)));
-}
-function selectRegion(id){
-  const r=regions.find(x=>x.id===id);if(!r)return;selectedId=id;emptyDetail.hidden=true;detailContent.hidden=false;
-  const label=r.health==='watch'?'Needs review':'Nominal';
-  detailContent.innerHTML=`<div class="detail-overline"><span>REGION STATUS · SAMPLE</span><span>${r.id}</span></div><h3 class="detail-region-name">${r.name}</h3><div class="detail-location">${r.city}</div><div class="detail-provider"><span class="provider-dot ${r.provider}"></span>${providerNames[r.provider]}</div><span class="health-pill ${r.health}"><span></span>${label}</span><div class="detail-divider"></div><div class="detail-section-title">ILLUSTRATIVE OPERATIONS</div><div class="ops-facts"><div><span>Availability zones*</span><b>${r.zones}</b></div><div><span>Active workloads</span><b>${r.workloads}</b></div><div><span>P95 latency</span><b>${r.latency} ms</b></div><div><span>Open alerts</span><b class="${r.alerts?'alert-value':''}">${r.alerts}</b></div></div><div class="zones-note">* Zone count is sample data; real service and zone availability varies.</div><a class="detail-link" href="#signals">View regional signals <span>→</span></a>`;renderMarkers();
-}
+const databases=[
+  {name:'Playback state cluster',engine:'Amazon Aurora PostgreSQL',provider:'aws',region:'us-east-1',qps:'1.42M',p95:'38 ms',health:'Healthy',load:87},
+  {name:'Viewer catalog',engine:'Cloud SQL for PostgreSQL',provider:'gcp',region:'us-central1',qps:'1.18M',p95:'42 ms',health:'Healthy',load:74},
+  {name:'Entitlement store',engine:'Azure Database for PostgreSQL',provider:'azure',region:'japaneast',qps:'960K',p95:'51 ms',health:'Watch',load:63},
+  {name:'Playback event ledger',engine:'IBM Db2',provider:'ibm',region:'eu-de',qps:'740K',p95:'47 ms',health:'Healthy',load:52}
+];
+const queryEvents=[
+  {time:'14:32:08',severity:'P1',provider:'aws',region:'us-east-1',query:'origin_manifest_read · timeout_ms=2400',impact:'84.2K viewers'},
+  {time:'14:24:51',severity:'P2',provider:'gcp',region:'europe-west1',query:'viewer_recommendations · queue_lag=94s',impact:'42.6K viewers'},
+  {time:'14:17:14',severity:'P2',provider:'azure',region:'japaneast',query:'catalog_lookup · pool_wait=780ms',impact:'31.8K viewers'},
+  {time:'14:09:38',severity:'P3',provider:'ibm',region:'us-south',query:'playback_event_insert · flush_lag=21s',impact:'25.6K viewers'},
+  {time:'13:58:03',severity:'P3',provider:'aws',region:'eu-central-2',query:'profile_cache_read · hit_ratio=0.82',impact:'3.4K viewers'}
+];
+const markers=document.querySelector('#region-markers');
+const detailContent=document.querySelector('#detail-content');
+const emptyDetail=document.querySelector('.detail-empty');
+const search=document.querySelector('#region-search');
+let providerFilter='all',areaFilter='all',query='',selectedId=null;
+const regionById=id=>regions.find(r=>r.id===id);
+function mapPoint(r){return{x:((r.lon+180)/360)*markers.clientWidth,y:((90-r.lat)/180)*markers.clientHeight};}
+function geoDistance(a,b){const rad=Math.PI/180,lat1=a.lat*rad,lat2=b.lat*rad,dLat=(b.lat-a.lat)*rad,dLon=(b.lon-a.lon)*rad,h=Math.sin(dLat/2)**2+Math.cos(lat1)*Math.cos(lat2)*Math.sin(dLon/2)**2;return 6371*2*Math.asin(Math.sqrt(h));}
+function visibleRegions(){const selected=providerFilter==='all'?Object.keys(providers):providerFilter.split(',');return regions.filter(r=>selected.includes(r.provider)&&(areaFilter==='all'||r.area===areaFilter)&&`${r.name} ${r.place} ${r.id} ${providers[r.provider]}`.toLowerCase().includes(query));}
+function renderMarkers(){markers.innerHTML='';const visible=visibleRegions(),base=new Map();visible.forEach(r=>{const key=r.cluster||r.id;if(!base.has(key))base.set(key,[]);base.get(key).push(r);});const groups=[];base.forEach(group=>{const center={lat:group.reduce((n,r)=>n+r.lat,0)/group.length,lon:group.reduce((n,r)=>n+r.lon,0)/group.length};let nearby=groups.find(g=>geoDistance(g.center,center)<400);if(nearby){nearby.regions.push(...group);nearby.center={lat:nearby.regions.reduce((n,r)=>n+r.lat,0)/nearby.regions.length,lon:nearby.regions.reduce((n,r)=>n+r.lon,0)/nearby.regions.length};}else groups.push({regions:[...group],center});});groups.forEach(({regions:group,center})=>{const chosen=group.find(r=>r.id===selectedId)||group[0],point={x:((center.lon+180)/360)*markers.clientWidth,y:((90-center.lat)/180)*markers.clientHeight},b=document.createElement('button'),cluster=group.length>1;b.className=`marker ${cluster?'cluster-marker':chosen.provider}${group.some(r=>r.health==='watch')?' needs-review':''}${group.some(r=>r.id===selectedId)?' selected':''}`;b.style.left=`${point.x}px`;b.style.top=`${point.y}px`;b.setAttribute('aria-label',cluster?`${group.length} nearby cloud regions: ${group.map(r=>`${r.name} · ${providers[r.provider]} · ${r.id} · ${r.place}`).join('; ')}`:`${chosen.name}, ${providers[chosen.provider]}, region ${chosen.id}, ${chosen.health==='watch'?'needs review':'nominal'}`);b.innerHTML=cluster?`<span class="cluster-core">${group.map(r=>`<i class="provider-dot ${r.provider}"></i>`).join('')}</span><span class="marker-label">${group.length} nearby region entries</span>`:`<span class="marker-core"></span><span class="marker-label">${chosen.name} · ${chosen.id}</span>`;b.addEventListener('click',()=>cluster?showRegionChoices(group):selectRegion(chosen.id));markers.append(b);});if(selectedId&&!visible.some(r=>r.id===selectedId))showEmptyDetail();document.querySelector('.map-caption span:nth-child(2)').textContent=`${visible.length} selected region examples`;}
+function showRegionChoices(group){emptyDetail.hidden=true;detailContent.hidden=false;detailContent.innerHTML=`<div class="detail-overline"><span>NEARBY CATALOG REGIONS</span><span>${group.length} ENTRIES</span></div><h3 class="detail-region-name">Choose a region</h3><div class="detail-location">Nearby map points are grouped to prevent overlap. Each option keeps its catalog metro and exact region ID.</div><div class="region-choice-list">${group.map(r=>`<button class="region-choice" data-region="${r.id}"><span class="provider-dot ${r.provider}"></span><span><b>${r.name}</b><small>${providers[r.provider]} · ${r.id} · ${r.place}</small></span><span>→</span></button>`).join('')}</div>`;detailContent.querySelectorAll('[data-region]').forEach(b=>b.addEventListener('click',()=>selectRegion(b.dataset.region)));}
+function selectRegion(id){const r=regionById(id);if(!r)return;selectedId=id;emptyDetail.hidden=true;detailContent.hidden=false;detailContent.innerHTML=`<div class="detail-overline"><span>${r.area.toUpperCase()} · ${r.health==='watch'?'WATCH':'NOMINAL'}</span><span>${r.id}</span></div><h3 class="detail-region-name">${r.name}</h3><div class="detail-location">${r.place}</div><div class="detail-provider"><span class="provider-dot ${r.provider}"></span>${providers[r.provider]}</div><div class="detail-divider"></div><div class="detail-section-title">REGION PROFILE · DEMO METRICS</div><div class="ops-facts"><div><span>Viewers served</span><b>${(82000+regions.indexOf(r)*1137).toLocaleString()}</b></div><div><span>Workload cells</span><b>${4+regions.indexOf(r)%9}</b></div><div><span>p95 response</span><b>${28+regions.indexOf(r)*3%79} ms</b></div><div><span>Open alerts</span><b>${r.health==='watch'?'2':'0'}</b></div></div><a class="catalog-link" href="${catalogs[r.provider]}" target="_blank" rel="noreferrer">Open official ${providers[r.provider]} region catalog ↗</a><div class="zones-note">Catalog name and region ID are provider-authentic. Map point is an approximate reference, not a data-center address. Operational values are sample telemetry.</div>`;renderMarkers();}
 function showEmptyDetail(){selectedId=null;detailContent.hidden=true;emptyDetail.hidden=false;renderMarkers();}
-document.querySelectorAll('.provider-filter').forEach(button=>button.addEventListener('click',()=>{const value=button.dataset.provider;if(value==='all'){providerFilter='all';document.querySelectorAll('.provider-filter').forEach(x=>x.classList.add('selected'));document.querySelector('[data-provider="all"] .filter-check').textContent='✓';}else{button.classList.toggle('selected');const chosen=['aws','gcp','azure'].filter(x=>document.querySelector(`[data-provider="${x}"]`).classList.contains('selected'));providerFilter=chosen.length===3?'all':chosen.length?chosen.join(','):'none';document.querySelector('[data-provider="all"]').classList.toggle('selected',chosen.length===3);document.querySelector('[data-provider="all"] .filter-check').textContent=chosen.length===3?'✓':'·';}renderMarkers();}));
+function renderCoverage(){const order=['aws','gcp','azure','ibm'];document.querySelector('#coverage-grid').innerHTML=`<div class="coverage-row coverage-head"><span>CLOUD</span>${areas.map(a=>`<span>${a}</span>`).join('')}</div>`+order.map(p=>`<div class="coverage-row"><b><i class="provider-dot ${p}"></i>${providers[p]}</b>${areas.map(a=>{const n=regions.filter(r=>r.provider===p&&r.area===a).length;return `<span class="coverage-count ${n<3?'gap':''}"><b>${n} / 3</b><small>${n<3?`${3-n} fewer selected`:'sample cap'}</small></span>`;}).join('')}</div>`).join('');}
+function renderPosture(cloud='all'){const selected=cloud==='all'?Object.keys(providers):[cloud],scores=pillars.map((_,i)=>Math.round(selected.reduce((n,p)=>n+posture[p][i],0)/selected.length));document.querySelector('#posture-overall').innerHTML=`${Math.round(scores.reduce((a,b)=>a+b,0)/scores.length)}%<small>sample</small>`;document.querySelector('#pillar-list').innerHTML=pillars.map((name,i)=>`<div class="pillar-row"><span>${name}</span><div class="pillar-track"><i style="width:${scores[i]}%"></i></div><b>${scores[i]}%</b></div>`).join('');}
+function renderIncidents(){document.querySelector('#impact-list').innerHTML=incidents.map(x=>{const r=regionById(x.id);return `<div class="impact-row"><span class="severity-badge ${x.severity.toLowerCase()}">${x.severity}</span><div class="impact-main"><b>${providers[x.provider]} · ${r.name}</b><small>${x.title} · ${x.time}</small></div><strong>${x.impact}</strong><div class="impact-log">${x.log}</div></div>`;}).join('');document.querySelector('#alert-examples').innerHTML=incidents.map(x=>`<div class="alert-example"><span class="severity-badge ${x.severity.toLowerCase()}">${x.severity}</span><span><b>${x.title}</b><small>${providers[x.provider]} · ${regionById(x.id).name}</small></span><strong>${x.impact}</strong></div>`).join('');}
+function renderDatabases(){document.querySelector('#database-rows').innerHTML=databases.map(d=>`<tr data-search="${`${d.name} ${d.engine} ${providers[d.provider]} ${d.region}`.toLowerCase()}"><td><b>${d.name}</b><small>${d.engine}</small></td><td><span class="provider-label"><i class="provider-dot ${d.provider}"></i>${providers[d.provider]}</span></td><td><code>${d.region}</code></td><td>${d.qps}</td><td>${d.p95}</td><td><span class="db-health ${d.health==='Watch'?'watch':''}">${d.health}</span></td></tr>`).join('');document.querySelector('#query-bars').innerHTML=databases.map(d=>`<div class="query-bar-row"><div><span>${providers[d.provider]}</span><b>${d.qps}/s</b></div><i><span style="width:${d.load}%"></span></i></div>`).join('');document.querySelector('#query-event-rows').innerHTML=queryEvents.map(e=>`<tr data-search="${`${e.time} ${e.severity} ${providers[e.provider]} ${regionById(e.region).name} ${e.query}`.toLowerCase()}"><td><code>${e.time}</code></td><td><span class="severity-badge ${e.severity.toLowerCase()}">${e.severity}</span></td><td><span class="provider-label"><i class="provider-dot ${e.provider}"></i>${providers[e.provider]}</span><small>${regionById(e.region).name} <code>${e.region}</code></small></td><td><code>${e.query}</code></td><td>${e.impact}</td></tr>`).join('');}
+function setView(name){document.querySelectorAll('[data-view]').forEach(b=>{const active=b.dataset.view===name;b.classList.toggle('active',active);b.setAttribute('aria-selected',String(active));});document.querySelectorAll('[data-view-panel]').forEach(p=>p.hidden=p.dataset.viewPanel!==name);document.querySelector('#view-breadcrumb').textContent=name==='regions'?'Regions & operations':'Databases & queries';if(name==='regions')renderMarkers();}
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
+document.querySelectorAll('.provider-filter').forEach(b=>b.addEventListener('click',()=>{const value=b.dataset.provider;if(value==='all'){providerFilter='all';document.querySelectorAll('.provider-filter').forEach(x=>x.classList.add('selected'));document.querySelector('[data-provider="all"] .filter-check').textContent='✓';}else{b.classList.toggle('selected');const selected=Object.keys(providers).filter(p=>document.querySelector(`[data-provider="${p}"]`).classList.contains('selected'));providerFilter=selected.length===4?'all':selected.length?selected.join(','):'none';document.querySelector('[data-provider="all"]').classList.toggle('selected',selected.length===4);document.querySelector('[data-provider="all"] .filter-check').textContent=selected.length===4?'✓':'·';}renderMarkers();}));
+document.querySelectorAll('.area-filter').forEach(b=>b.addEventListener('click',()=>{areaFilter=b.dataset.area;document.querySelectorAll('.area-filter').forEach(x=>x.classList.toggle('selected',x===b));renderMarkers();}));
 search.addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();renderMarkers();});
 search.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();search.focus();}});
 document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();search.focus();}if(e.key==='Escape'&&document.activeElement===search){search.value='';query='';renderMarkers();search.blur();}});
 window.addEventListener('resize',renderMarkers);
-function renderPosture(cloud='all'){
-  const clouds=cloud==='all'?['aws','gcp','azure']:[cloud];
-  const averages=pillars.map((_,i)=>Math.round(clouds.reduce((sum,c)=>sum+posture[c][i],0)/clouds.length));
-  document.querySelector('#posture-overall').innerHTML=`${Math.round(averages.reduce((a,b)=>a+b,0)/averages.length)}%<small>sample</small>`;
-  document.querySelector('#pillar-list').innerHTML=pillars.map((p,i)=>`<div class="pillar-row"><span>${p.name}</span><div class="pillar-track"><i style="width:${averages[i]}%"></i></div><b>${averages[i]}%</b></div>`).join('');
-}
+document.querySelector('#query-search').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();document.querySelectorAll('#database-rows tr,#query-event-rows tr').forEach(row=>row.hidden=!row.dataset.search.includes(q));});
 document.querySelectorAll('.posture-filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.posture-filter').forEach(x=>x.classList.toggle('selected',x===b));renderPosture(b.dataset.cloud);}));
-let toastTimer;function toast(message){const e=document.querySelector('#toast');e.textContent=message;e.classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.classList.remove('visible'),2400);}
-document.querySelector('#share-view').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(location.href);toast('View link copied to clipboard');}catch{toast('Share link ready to copy from your browser');}});
-document.querySelector('#export-report').addEventListener('click',()=>{const lines=['cloudAtlas — multi-cloud operations overview','','22 catalog-checked example regions · 3 providers · illustrative workloads','19 of 22 sample regions nominal · 3 sample alerts across 2 regions','','Pillar scores and operations are illustrative, not live evidence.'];const blob=new Blob([lines.join('\n')],{type:'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='cloudatlas-operations.txt';a.click();URL.revokeObjectURL(a.href);toast('Operations summary downloaded');});
-document.querySelector('#view-checks').addEventListener('click',()=>toast('Operational checks shown are sample data'));
-document.querySelector('#map-menu').addEventListener('click',()=>toast('Map options are coming soon'));
+let toastTimer;function toast(message){const el=document.querySelector('#toast');el.textContent=message;el.classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('visible'),2400);}
+document.querySelector('#share-view').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(location.href);toast('Demo link copied to clipboard');}catch{toast('Demo link ready to copy from your browser');}});
+document.querySelector('#export-report').addEventListener('click',()=>{const lines=['cloudAtlas — Demo Preview','52 catalog-checked region examples across 4 providers and 5 geographies','Viewer, incident, alert, database, query, and architecture values are sample data.'];const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/plain'}));a.download='cloudatlas-demo-report.txt';a.click();URL.revokeObjectURL(a.href);toast('Demo summary downloaded');});
+document.querySelector('#map-menu').addEventListener('click',()=>toast('Map labels show provider region catalog names'));
 document.querySelector('.add-view').addEventListener('click',()=>toast('Saved views are coming soon'));
-renderMarkers();renderPosture();
+renderMarkers();renderCoverage();renderPosture();renderIncidents();renderDatabases();

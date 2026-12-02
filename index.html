@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f6f7f9" />
     <meta name="description" content="Map multi-cloud, multi-region infrastructure and keep regional operations in check." />
-    <title>cloudAtlas — Multi-cloud operations</title>
+    <title>cloudAtlas — Multi-cloud operations | Demo Preview</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -21,12 +21,9 @@
         <div class="workspace-label">WORKSPACE</div>
         <button class="workspace-switcher"><span class="workspace-icon">P</span><span><b>Platform operations</b><small>Infrastructure map</small></span><span class="chevron">⌄</span></button>
         <div class="nav-label">EXPLORE</div>
-        <nav class="main-nav" aria-label="Main navigation">
-          <a class="nav-item active" href="#overview"><span class="nav-icon">◉</span>Global overview</a>
-          <a class="nav-item" href="#regions"><span class="nav-icon">⌖</span>Cloud regions<span class="nav-count">22</span></a>
-          <a class="nav-item" href="#architecture"><span class="nav-icon">◈</span>Architecture</a>
-          <a class="nav-item" href="#operations"><span class="nav-icon">◇</span>Operations</a>
-          <a class="nav-item" href="#signals"><span class="nav-icon">↗</span>Alerts &amp; signals</a>
+        <nav class="main-nav" aria-label="Main navigation" role="tablist" aria-orientation="vertical">
+          <button class="nav-item active" id="regions-tab" type="button" role="tab" aria-selected="true" aria-controls="regions-view" data-view="regions"><span class="nav-icon">⌖</span>Regions &amp; operations</button>
+          <button class="nav-item" id="databases-tab" type="button" role="tab" aria-selected="false" aria-controls="databases-view" data-view="databases"><span class="nav-icon">▤</span>Databases &amp; queries</button>
         </nav>
         <div class="nav-label saved-label">SAVED VIEWS <button class="add-view" aria-label="Add saved view">+</button></div>
         <a class="nav-item saved-view" href="#overview"><span class="saved-dot dot-blue"></span>Multi-cloud footprint</a>
@@ -39,35 +36,38 @@
 
       <main class="main-content" id="top">
         <header class="topbar">
-          <div class="breadcrumbs"><span>Platform operations</span><span class="crumb-divider">/</span><b>Global overview</b></div>
-          <div class="top-actions"><span class="updated"><span class="live-dot"></span>Interactive concept preview</span><button class="icon-button" aria-label="Notifications">♧<i></i></button><button class="help-button">? <span>Help</span></button></div>
+          <div class="breadcrumbs"><span>Platform operations</span><span class="crumb-divider">/</span><b id="view-breadcrumb">Regions &amp; operations</b></div>
+          <div class="top-actions"><span class="updated"><span class="live-dot"></span>Demo Preview</span><button class="icon-button" aria-label="Notifications">♧<i></i></button><button class="help-button">? <span>Help</span></button></div>
         </header>
         <div class="content-wrap" id="overview">
+          <section class="tab-view" id="regions-view" role="tabpanel" aria-labelledby="regions-tab" data-view-panel="regions">
           <section class="page-heading">
-            <div><div class="eyebrow"><span class="eyebrow-line"></span>MULTI-CLOUD OPERATIONS <span class="preview-badge">CONCEPT PREVIEW</span></div><h1>Every region. <span>In view.</span></h1><p class="subtitle">Map where workloads run, compare providers, and keep regional operations in check.</p></div>
+            <div><div class="eyebrow"><span class="eyebrow-line"></span>MULTI-CLOUD OPERATIONS <span class="preview-badge">DEMO PREVIEW</span></div><h1>Every region. <span>In view.</span></h1><p class="subtitle">Track the selected cloud regions, viewers served, service impact, and operational signals across providers.</p></div>
             <div class="heading-actions"><button class="button button-quiet" id="share-view"><span class="share-icon">↗</span> Share view</button><button class="button button-primary" id="export-report"><span>↓</span> Export report</button></div>
           </section>
 
-          <section class="metric-grid" aria-label="Cloud footprint summary">
-            <article class="metric-card"><div class="metric-top"><span class="metric-label">CLOUD REGIONS</span><span class="metric-symbol symbol-indigo">⌖</span></div><div class="metric-value">22<span class="metric-context"> verified examples</span></div><div class="metric-foot"><span>Provider-neutral overview</span></div></article>
-            <article class="metric-card"><div class="metric-top"><span class="metric-label">REGION HEALTH</span><span class="metric-symbol symbol-green">✓</span></div><div class="metric-value">19<span class="metric-context"> of 22 sample regions nominal</span></div><div class="metric-foot"><span class="trend-neutral">3 sample regions need review</span></div></article>
-            <article class="metric-card"><div class="metric-top"><span class="metric-label">RUNNING WORKLOADS</span><span class="metric-symbol symbol-amber">▤</span></div><div class="metric-value">128<span class="metric-context"> across the fleet</span></div><div class="metric-foot"><span>Spread across 22 sample regions</span></div></article>
-            <article class="metric-card metric-highlight"><div class="metric-top"><span class="metric-label">OPEN ALERTS</span><span class="metric-symbol symbol-purple">!</span></div><div class="metric-value">3<span class="metric-context"> in 2 regions</span></div><div class="metric-foot"><span class="reach-caption">Sample alerts to review</span></div></article>
+          <section class="metric-grid" aria-label="Service and operations summary">
+            <article class="metric-card"><div class="metric-top"><span class="metric-label">ACTIVE USERS NOW</span><span class="metric-symbol symbol-indigo">◉</span></div><div class="metric-value">8.42<span class="metric-context"> million active users</span></div><div class="metric-foot"><span>Sample live estimate · illustrative</span></div></article>
+            <article class="metric-card"><div class="metric-top"><span class="metric-label">VIEWERS IMPACTED · 24H</span><span class="metric-symbol symbol-amber">↗</span></div><div class="metric-value">184.2<span class="metric-context"> thousand</span></div><div class="metric-foot"><span class="trend-neutral">Across 4 sample incidents</span></div></article>
+            <article class="metric-card"><div class="metric-top"><span class="metric-label">REGIONS SERVING</span><span class="metric-symbol symbol-green">⌖</span></div><div class="metric-value">52<span class="metric-context"> sample placements</span></div><div class="metric-foot"><span>4 clouds · 5 geographies</span></div></article>
+            <article class="metric-card metric-highlight"><div class="metric-top"><span class="metric-label">OPEN ALERTS</span><span class="metric-symbol symbol-purple">!</span></div><div class="metric-value">2<span class="metric-context"> P1 · 6 P2 · 14 P3</span></div><div class="metric-foot"><span class="reach-caption">Severity across 4 clouds</span></div></article>
           </section>
 
           <section class="map-card" id="regions">
             <div class="card-heading map-heading">
-              <div><div class="section-kicker">REGION EXPLORER</div><h2>Regions, mapped by their real geography</h2><p>Provider names and metro locations checked against public region catalogs.</p></div>
+              <div><div class="section-kicker">REGION EXPLORER</div><h2>Regions, mapped by their real geography</h2><p>Provider-authentic region IDs · approximate locations. Nearby metro points are grouped on the map.</p></div>
               <div class="map-toolbar"><label class="search-box"><span>⌕</span><input type="search" id="region-search" placeholder="Search regions..." aria-label="Search regions" /><kbd>⌘ K</kbd></label><button class="map-menu" id="map-menu" aria-label="Map options">···</button></div>
             </div>
             <div class="map-layout">
               <div class="map-pane">
                 <div class="map-filters" role="group" aria-label="Filter cloud providers">
-                  <button class="provider-filter selected" data-provider="all"><span class="filter-check">✓</span> All providers <span class="filter-total">22</span></button>
-                  <button class="provider-filter selected" data-provider="aws"><span class="provider-dot aws"></span> AWS <span class="filter-total">11</span></button>
-                  <button class="provider-filter selected" data-provider="gcp"><span class="provider-dot gcp"></span> Google Cloud <span class="filter-total">7</span></button>
-                  <button class="provider-filter selected" data-provider="azure"><span class="provider-dot azure"></span> Azure <span class="filter-total">4</span></button>
+                  <button class="provider-filter selected" data-provider="all"><span class="filter-check">✓</span> All clouds <span class="filter-total">52</span></button>
+                  <button class="provider-filter selected" data-provider="aws"><span class="provider-dot aws"></span> AWS <span class="filter-total">13</span></button>
+                  <button class="provider-filter selected" data-provider="gcp"><span class="provider-dot gcp"></span> Google Cloud <span class="filter-total">13</span></button>
+                  <button class="provider-filter selected" data-provider="azure"><span class="provider-dot azure"></span> Azure <span class="filter-total">15</span></button>
+                  <button class="provider-filter selected" data-provider="ibm"><span class="provider-dot ibm"></span> IBM Cloud <span class="filter-total">11</span></button>
                 </div>
+                <div class="area-filters" role="group" aria-label="Filter by geography"><button class="area-filter selected" data-area="all">All geographies</button><button class="area-filter" data-area="North America">North America</button><button class="area-filter" data-area="South America">South America</button><button class="area-filter" data-area="EMEA">EMEA</button><button class="area-filter" data-area="Asia">Asia</button><button class="area-filter" data-area="Oceania">Oceania</button></div>
                 <div class="map-canvas" id="map-canvas" aria-label="Map of cloud regions">
                   <div class="map-graticule"></div>
                   <svg class="world-svg" viewBox="0 0 1000 500" preserveAspectRatio="none" role="img" aria-label="Stylized world map">
@@ -89,29 +89,33 @@
                   </svg>
                   <div class="region-markers" id="region-markers"></div>
                   <div class="map-scale">Approximate locations</div>
-                  <div class="map-caption"><span class="legend-diamond">◇</span> <span>22 catalog-checked examples</span><span class="caption-divider"></span><span>Illustrative route arcs · grouped metros</span></div>
+                  <div class="map-caption"><span class="legend-diamond">◇</span> <span>52 selected region examples</span><span class="caption-divider"></span><span>Decorative routes · exact region IDs</span></div>
                 </div>
               </div>
               <aside class="region-detail" id="region-detail">
                 <div class="detail-empty"><div class="detail-globe">⌖</div><h3>Choose a region</h3><p>Select a point to compare colocated clouds or inspect a region’s sample operations.</p><div class="detail-hint"><span>↖</span> Start anywhere on the map</div></div>
                 <div class="detail-content" id="detail-content" hidden></div>
-                <div class="provider-legend"><div class="legend-title">PROVIDER LEGEND</div><div><span class="provider-dot aws"></span>AWS<span class="legend-code">AMAZON</span></div><div><span class="provider-dot gcp"></span>Google Cloud<span class="legend-code">GOOGLE</span></div><div><span class="provider-dot azure"></span>Microsoft Azure<span class="legend-code">MICROSOFT</span></div></div>
+                <div class="provider-legend"><div class="legend-title">CLOUD PROVIDERS</div><div><span class="provider-dot aws"></span>AWS<span class="legend-code">AMAZON</span></div><div><span class="provider-dot gcp"></span>Google Cloud<span class="legend-code">GOOGLE</span></div><div><span class="provider-dot azure"></span>Microsoft Azure<span class="legend-code">MICROSOFT</span></div><div><span class="provider-dot ibm"></span>IBM Cloud<span class="legend-code">IBM</span></div></div>
               </aside>
             </div>
           </section>
+
+          <section class="coverage-panel panel" aria-labelledby="coverage-title"><div class="panel-heading"><div><div class="section-kicker">PROVIDER FOOTPRINT</div><h2 id="coverage-title">Selected catalog regions by geography</h2></div><span class="demo-chip">UP TO 3 PER CLOUD</span></div><p class="panel-subtitle">Distinct region IDs shown in this preview, capped at three per geography. Zones and data centers are not counted as separate regions.</p><div class="coverage-grid" id="coverage-grid"></div></section>
 
           <section class="architecture-grid" id="architecture" aria-labelledby="architecture-title">
             <article class="panel posture-panel">
               <div class="panel-heading"><div><div class="section-kicker">WELL-ARCHITECTED PILLARS</div><h2 id="architecture-title">Architecture posture</h2></div><span class="posture-overall" id="posture-overall">81%<small>sample</small></span></div>
               <p class="panel-subtitle">A cross-cloud readiness snapshot across six architecture pillars.</p>
               <div class="posture-filters" role="group" aria-label="Choose cloud for pillar scores">
-                <button class="posture-filter selected" data-cloud="all">All clouds</button><button class="posture-filter" data-cloud="aws">AWS</button><button class="posture-filter" data-cloud="gcp">Google Cloud</button><button class="posture-filter" data-cloud="azure">Azure</button>
+                <button class="posture-filter selected" data-cloud="all">All clouds</button><button class="posture-filter" data-cloud="aws">AWS</button><button class="posture-filter" data-cloud="gcp">Google Cloud</button><button class="posture-filter" data-cloud="azure">Azure</button><button class="posture-filter" data-cloud="ibm">IBM Cloud</button>
               </div>
               <div class="pillar-list" id="pillar-list" aria-live="polite"></div>
               <p class="posture-note">Illustrative checklist scores, not live evidence or a vendor certification. Pillar names follow AWS Well-Architected and are applied here as a vendor-neutral lens.</p>
             </article>
             <article class="panel patterns-panel">
               <div class="section-kicker">ARCHITECTURE PLAYBOOK</div><h2>Patterns for resilient footprints</h2><p class="panel-subtitle">Principles to make multi-region and multi-cloud operations easier to reason about.</p>
+              <div class="scale-card"><span class="scale-icon">◎</span><div><b>Global media service · scale lens</b><p>Design target: 100M+ accounts and millions of concurrent sessions, spread across all five geographies. Planning scenario only.</p></div></div>
+              <div class="reference-flow" aria-label="Reference architecture flow"><span>VIEWERS</span><i>→</i><span>EDGE CACHE</span><i>→</i><span>REGIONAL CELLS</span><i>→</i><span>ORIGIN + EVENT BUS</span></div>
               <div class="pattern-list">
                 <article class="pattern-card"><span class="pattern-index">01</span><div><h3>Cell-based isolation</h3><p>Partition users and workloads into independent cells to cap blast radius.</p><span class="pattern-tags">BLAST RADIUS · ISOLATION</span></div></article>
                 <article class="pattern-card"><span class="pattern-index">02</span><div><h3>Active-active with bounded state</h3><p>Serve from multiple regions; define ownership, consistency, and conflict handling first.</p><span class="pattern-tags">MULTI-REGION · DATA</span></div></article>
@@ -121,16 +125,26 @@
             </article>
           </section>
 
-          <section class="lower-grid" id="operations">
-            <article class="panel checks-panel"><div class="panel-heading"><div><div class="section-kicker">OPERATIONAL CHECKS</div><h2>Keep the fleet in check</h2></div><button class="text-link" id="view-checks">View checks <span>→</span></button></div><p class="panel-subtitle">A compact cross-cloud view of the signals operators watch.</p><div class="check-list" id="check-list">
-                <div class="check-row"><span class="check-mark check-ok">✓</span><span class="check-name"><b>Regional availability</b><small>19 of 22 sample regions nominal</small></span><span class="check-status status-ok">ON TRACK</span><span class="check-scope">86%</span></div>
-                <div class="check-row"><span class="check-mark check-watch">↗</span><span class="check-name"><b>Latency guardrail</b><small>2 regions above target</small></span><span class="check-status status-watch">REVIEW</span><span class="check-scope">p95</span></div>
-                <div class="check-row"><span class="check-mark check-ok">✓</span><span class="check-name"><b>Capacity headroom</b><small>Average spare capacity</small></span><span class="check-status status-ok">ON TRACK</span><span class="check-scope">28%</span></div>
-                <div class="check-row"><span class="check-mark check-watch">!</span><span class="check-name"><b>Open alerts</b><small>Across 2 cloud regions</small></span><span class="check-status status-watch">3 OPEN</span><span class="check-scope">2</span></div>
-              </div></article>
-            <article class="panel signals-panel" id="signals"><div class="panel-heading"><div><div class="section-kicker">RECENT SIGNALS</div><h2>Needs attention</h2></div><span class="signal-icon">↗</span></div><p class="panel-subtitle">Sample events from the operations timeline.</p><div class="signal-card"><span class="signal-number signal-alert">!</span><div><b>Elevated latency</b><p>Frankfurt · p95 above target · 6 min ago</p></div></div><div class="signal-card"><span class="signal-number signal-alert">!</span><div><b>Capacity pressure</b><p>N. Virginia · headroom below 20% · 14 min ago</p></div></div><div class="signal-card"><span class="signal-number signal-muted">↻</span><div><b>Failover completed</b><p>Singapore · traffic recovered · 21 min ago</p></div></div><div class="signal-note"><span>✦</span> Sample operational data. Connect telemetry sources for live status.</div></article>
+          <section class="incident-grid" id="operations">
+            <article class="panel impact-panel"><div class="panel-heading"><div><div class="section-kicker">USER IMPACT · DEMO TELEMETRY</div><h2>Outages by cloud and region</h2></div><span class="impact-total">184.2K <small>viewers · 24h</small></span></div><p class="panel-subtitle">Sample incident signals connect provider region, severity, and affected viewers.</p><div class="impact-list" id="impact-list"></div></article>
+            <article class="panel alert-panel" id="signals"><div class="panel-heading"><div><div class="section-kicker">ACTIVE ALERTS</div><h2>Severity overview</h2></div><span class="signal-icon">!</span></div><p class="panel-subtitle">Alert counts and examples by operational severity.</p><div class="severity-grid"><div class="severity-card p1"><b>P1</b><strong>2</strong><span>Critical</span></div><div class="severity-card p2"><b>P2</b><strong>6</strong><span>Major</span></div><div class="severity-card p3"><b>P3</b><strong>14</strong><span>Minor</span></div></div><div class="alert-examples" id="alert-examples"></div></article>
           </section>
-          <footer class="page-footer"><span>cloudAtlas <span class="footer-separator">·</span> Track regions. Keep operations steady.</span><span>Illustrative operations and posture data <span class="footer-separator">·</span> <a href="#top">Back to top ↑</a></span></footer>
+          </section>
+          <section class="tab-view database-view" id="databases-view" role="tabpanel" aria-labelledby="databases-tab" data-view-panel="databases" hidden>
+            <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span>DATA PLATFORM <span class="preview-badge">DEMO PREVIEW</span></div><h1>Databases &amp; <span>queries.</span></h1><p class="subtitle">Inspect sample database fleets, query volume, latency, and impact signals by cloud.</p></div><div class="heading-actions"><label class="search-box query-search"><span>⌕</span><input type="search" id="query-search" placeholder="Filter clusters and queries..." aria-label="Filter databases and queries" /></label></div></div>
+            <section class="metric-grid db-metric-grid" aria-label="Database and query summary">
+              <article class="metric-card"><div class="metric-top"><span class="metric-label">QUERIES SERVED</span><span class="metric-symbol symbol-indigo">⌘</span></div><div class="metric-value">4.30<span class="metric-context"> million / sec</span></div><div class="metric-foot">Across the sample fleet</div></article>
+              <article class="metric-card"><div class="metric-top"><span class="metric-label">P95 QUERY LATENCY</span><span class="metric-symbol symbol-green">↗</span></div><div class="metric-value">42<span class="metric-context"> ms</span></div><div class="metric-foot">Read and write mix</div></article>
+              <article class="metric-card"><div class="metric-top"><span class="metric-label">DATABASE CLUSTERS</span><span class="metric-symbol symbol-amber">▤</span></div><div class="metric-value">38<span class="metric-context"> across 4 clouds</span></div><div class="metric-foot">Provider-matched examples</div></article>
+              <article class="metric-card"><div class="metric-top"><span class="metric-label">SLOW QUERY EVENTS</span><span class="metric-symbol symbol-purple">!</span></div><div class="metric-value">17<span class="metric-context"> in the last hour</span></div><div class="metric-foot">3 require review</div></article>
+            </section>
+            <section class="db-layout">
+              <article class="panel database-panel"><div class="panel-heading"><div><div class="section-kicker">DATABASE FLEET</div><h2>Cluster health by provider</h2></div><span class="demo-chip">SAMPLE DATA</span></div><p class="panel-subtitle">Illustrative service names and location codes for design review.</p><div class="table-scroll"><table class="data-table"><thead><tr><th>CLUSTER</th><th>CLOUD</th><th>REGION</th><th>QUERIES / SEC</th><th>P95</th><th>HEALTH</th></tr></thead><tbody id="database-rows"></tbody></table></div></article>
+              <article class="panel query-panel"><div class="panel-heading"><div><div class="section-kicker">QUERY ACTIVITY</div><h2>Served and sampled</h2></div><span class="demo-chip">SAMPLE</span></div><p class="panel-subtitle">Normalized query labels; no customer data.</p><div class="query-bars" id="query-bars"></div><div class="query-note">Volume is illustrative. Connect query telemetry to replace these sample values.</div></article>
+            </section>
+            <article class="panel query-impact-panel"><div class="panel-heading"><div><div class="section-kicker">SLOW QUERIES &amp; DATABASE LOGS</div><h2>Events linked to service impact</h2></div><div class="table-legend"><span class="severity-dot p1"></span>P1 <span class="severity-dot p2"></span>P2 <span class="severity-dot p3"></span>P3</div></div><div class="table-scroll"><table class="data-table"><thead><tr><th>TIME</th><th>SEVERITY</th><th>CLOUD / REGION</th><th>QUERY / LOG SIGNAL</th><th>IMPACT</th></tr></thead><tbody id="query-event-rows"></tbody></table></div></article>
+          </section>
+          <footer class="page-footer"><span>cloudAtlas <span class="footer-separator">·</span> Multi-cloud service operations</span><span>Demo Preview · Metrics are illustrative <span class="footer-separator">·</span> <a href="#top">Back to top ↑</a></span></footer>
         </div>
       </main>
     </div>
