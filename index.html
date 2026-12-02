@@ -23,7 +23,8 @@
         <div class="nav-label">EXPLORE</div>
         <nav class="main-nav" aria-label="Main navigation">
           <a class="nav-item active" href="#overview"><span class="nav-icon">◉</span>Global overview</a>
-          <a class="nav-item" href="#regions"><span class="nav-icon">⌖</span>Cloud regions<span class="nav-count">42</span></a>
+          <a class="nav-item" href="#regions"><span class="nav-icon">⌖</span>Cloud regions<span class="nav-count">22</span></a>
+          <a class="nav-item" href="#architecture"><span class="nav-icon">◈</span>Architecture</a>
           <a class="nav-item" href="#operations"><span class="nav-icon">◇</span>Operations</a>
           <a class="nav-item" href="#signals"><span class="nav-icon">↗</span>Alerts &amp; signals</a>
         </nav>
@@ -48,24 +49,24 @@
           </section>
 
           <section class="metric-grid" aria-label="Cloud footprint summary">
-            <article class="metric-card"><div class="metric-top"><span class="metric-label">CLOUD REGIONS</span><span class="metric-symbol symbol-indigo">⌖</span></div><div class="metric-value">42<span class="metric-context"> across 3 providers</span></div><div class="metric-foot"><span>Provider-neutral overview</span></div></article>
-            <article class="metric-card"><div class="metric-top"><span class="metric-label">REGION HEALTH</span><span class="metric-symbol symbol-green">✓</span></div><div class="metric-value">39<span class="metric-context"> of 42 nominal</span></div><div class="metric-foot"><span class="trend-neutral">3 regions need review</span></div></article>
-            <article class="metric-card"><div class="metric-top"><span class="metric-label">RUNNING WORKLOADS</span><span class="metric-symbol symbol-amber">▤</span></div><div class="metric-value">128<span class="metric-context"> across the fleet</span></div><div class="metric-foot"><span>Spread across 19 areas</span></div></article>
+            <article class="metric-card"><div class="metric-top"><span class="metric-label">CLOUD REGIONS</span><span class="metric-symbol symbol-indigo">⌖</span></div><div class="metric-value">22<span class="metric-context"> verified examples</span></div><div class="metric-foot"><span>Provider-neutral overview</span></div></article>
+            <article class="metric-card"><div class="metric-top"><span class="metric-label">REGION HEALTH</span><span class="metric-symbol symbol-green">✓</span></div><div class="metric-value">19<span class="metric-context"> of 22 sample regions nominal</span></div><div class="metric-foot"><span class="trend-neutral">3 sample regions need review</span></div></article>
+            <article class="metric-card"><div class="metric-top"><span class="metric-label">RUNNING WORKLOADS</span><span class="metric-symbol symbol-amber">▤</span></div><div class="metric-value">128<span class="metric-context"> across the fleet</span></div><div class="metric-foot"><span>Spread across 22 sample regions</span></div></article>
             <article class="metric-card metric-highlight"><div class="metric-top"><span class="metric-label">OPEN ALERTS</span><span class="metric-symbol symbol-purple">!</span></div><div class="metric-value">3<span class="metric-context"> in 2 regions</span></div><div class="metric-foot"><span class="reach-caption">Sample alerts to review</span></div></article>
           </section>
 
           <section class="map-card" id="regions">
             <div class="card-heading map-heading">
-              <div><div class="section-kicker">REGION EXPLORER</div><h2>Infrastructure around the world</h2><p>Compare provider regions and inspect workload health, latency, and alerts.</p></div>
+              <div><div class="section-kicker">REGION EXPLORER</div><h2>Regions, mapped by their real geography</h2><p>Provider names and metro locations checked against public region catalogs.</p></div>
               <div class="map-toolbar"><label class="search-box"><span>⌕</span><input type="search" id="region-search" placeholder="Search regions..." aria-label="Search regions" /><kbd>⌘ K</kbd></label><button class="map-menu" id="map-menu" aria-label="Map options">···</button></div>
             </div>
             <div class="map-layout">
               <div class="map-pane">
                 <div class="map-filters" role="group" aria-label="Filter cloud providers">
-                  <button class="provider-filter selected" data-provider="all"><span class="filter-check">✓</span> All providers <span class="filter-total">42</span></button>
-                  <button class="provider-filter selected" data-provider="aws"><span class="provider-dot aws"></span> AWS <span class="filter-total">21</span></button>
-                  <button class="provider-filter selected" data-provider="gcp"><span class="provider-dot gcp"></span> Google Cloud <span class="filter-total">12</span></button>
-                  <button class="provider-filter selected" data-provider="azure"><span class="provider-dot azure"></span> Azure <span class="filter-total">9</span></button>
+                  <button class="provider-filter selected" data-provider="all"><span class="filter-check">✓</span> All providers <span class="filter-total">22</span></button>
+                  <button class="provider-filter selected" data-provider="aws"><span class="provider-dot aws"></span> AWS <span class="filter-total">11</span></button>
+                  <button class="provider-filter selected" data-provider="gcp"><span class="provider-dot gcp"></span> Google Cloud <span class="filter-total">7</span></button>
+                  <button class="provider-filter selected" data-provider="azure"><span class="provider-dot azure"></span> Azure <span class="filter-total">4</span></button>
                 </div>
                 <div class="map-canvas" id="map-canvas" aria-label="Map of cloud regions">
                   <div class="map-graticule"></div>
@@ -83,31 +84,53 @@
                       <path d="M857 156 870 151 880 158 874 169 862 169Z"/>
                       <path d="M326 102 341 94 354 100 351 113 337 117Z"/>
                     </g>
+                    <g class="map-routes" fill="none" stroke="#57c5d0" stroke-width="1.5" stroke-dasharray="3 7" opacity=".48"><path d="M160 143 Q315 195 495 175 T777 220"/><path d="M485 175 Q516 221 541 264 T605 324"/><path d="M495 175 Q629 150 775 222"/></g>
                     <g class="map-labels"><text x="156" y="164">NORTH AMERICA</text><text x="226" y="332">SOUTH AMERICA</text><text x="474" y="138">EUROPE</text><text x="526" y="224">AFRICA</text><text x="677" y="177">ASIA PACIFIC</text><text x="756" y="321">OCEANIA</text></g>
                   </svg>
                   <div class="region-markers" id="region-markers"></div>
-                  <div class="map-scale"><span></span> 500 km</div>
-                  <div class="map-caption"><span class="legend-diamond">◇</span> <span>18 sample markers</span><span class="caption-divider"></span><span>42 regions across providers</span></div>
+                  <div class="map-scale">Approximate locations</div>
+                  <div class="map-caption"><span class="legend-diamond">◇</span> <span>22 catalog-checked examples</span><span class="caption-divider"></span><span>Illustrative route arcs · grouped metros</span></div>
                 </div>
               </div>
               <aside class="region-detail" id="region-detail">
-                <div class="detail-empty"><div class="detail-globe">⌖</div><h3>Choose a region</h3><p>Select a marker to inspect operational health, workload count, latency, and alerts.</p><div class="detail-hint"><span>↖</span> Start anywhere on the map</div></div>
+                <div class="detail-empty"><div class="detail-globe">⌖</div><h3>Choose a region</h3><p>Select a point to compare colocated clouds or inspect a region’s sample operations.</p><div class="detail-hint"><span>↖</span> Start anywhere on the map</div></div>
                 <div class="detail-content" id="detail-content" hidden></div>
                 <div class="provider-legend"><div class="legend-title">PROVIDER LEGEND</div><div><span class="provider-dot aws"></span>AWS<span class="legend-code">AMAZON</span></div><div><span class="provider-dot gcp"></span>Google Cloud<span class="legend-code">GOOGLE</span></div><div><span class="provider-dot azure"></span>Microsoft Azure<span class="legend-code">MICROSOFT</span></div></div>
               </aside>
             </div>
           </section>
 
+          <section class="architecture-grid" id="architecture" aria-labelledby="architecture-title">
+            <article class="panel posture-panel">
+              <div class="panel-heading"><div><div class="section-kicker">WELL-ARCHITECTED PILLARS</div><h2 id="architecture-title">Architecture posture</h2></div><span class="posture-overall" id="posture-overall">81%<small>sample</small></span></div>
+              <p class="panel-subtitle">A cross-cloud readiness snapshot across six architecture pillars.</p>
+              <div class="posture-filters" role="group" aria-label="Choose cloud for pillar scores">
+                <button class="posture-filter selected" data-cloud="all">All clouds</button><button class="posture-filter" data-cloud="aws">AWS</button><button class="posture-filter" data-cloud="gcp">Google Cloud</button><button class="posture-filter" data-cloud="azure">Azure</button>
+              </div>
+              <div class="pillar-list" id="pillar-list" aria-live="polite"></div>
+              <p class="posture-note">Illustrative checklist scores, not live evidence or a vendor certification. Pillar names follow AWS Well-Architected and are applied here as a vendor-neutral lens.</p>
+            </article>
+            <article class="panel patterns-panel">
+              <div class="section-kicker">ARCHITECTURE PLAYBOOK</div><h2>Patterns for resilient footprints</h2><p class="panel-subtitle">Principles to make multi-region and multi-cloud operations easier to reason about.</p>
+              <div class="pattern-list">
+                <article class="pattern-card"><span class="pattern-index">01</span><div><h3>Cell-based isolation</h3><p>Partition users and workloads into independent cells to cap blast radius.</p><span class="pattern-tags">BLAST RADIUS · ISOLATION</span></div></article>
+                <article class="pattern-card"><span class="pattern-index">02</span><div><h3>Active-active with bounded state</h3><p>Serve from multiple regions; define ownership, consistency, and conflict handling first.</p><span class="pattern-tags">MULTI-REGION · DATA</span></div></article>
+                <article class="pattern-card"><span class="pattern-index">03</span><div><h3>Queue and degrade gracefully</h3><p>Buffer transient failures, then keep essential journeys working when dependencies fail.</p><span class="pattern-tags">ASYNC · FAILURE MODE</span></div></article>
+                <article class="principle-strip"><span>DESIGN PRINCIPLES</span><b>Automate recovery</b><b>Prefer reversible changes</b><b>Measure user impact</b></article>
+              </div>
+            </article>
+          </section>
+
           <section class="lower-grid" id="operations">
             <article class="panel checks-panel"><div class="panel-heading"><div><div class="section-kicker">OPERATIONAL CHECKS</div><h2>Keep the fleet in check</h2></div><button class="text-link" id="view-checks">View checks <span>→</span></button></div><p class="panel-subtitle">A compact cross-cloud view of the signals operators watch.</p><div class="check-list" id="check-list">
-                <div class="check-row"><span class="check-mark check-ok">✓</span><span class="check-name"><b>Regional availability</b><small>39 of 42 regions nominal</small></span><span class="check-status status-ok">ON TRACK</span><span class="check-scope">93%</span></div>
+                <div class="check-row"><span class="check-mark check-ok">✓</span><span class="check-name"><b>Regional availability</b><small>19 of 22 sample regions nominal</small></span><span class="check-status status-ok">ON TRACK</span><span class="check-scope">86%</span></div>
                 <div class="check-row"><span class="check-mark check-watch">↗</span><span class="check-name"><b>Latency guardrail</b><small>2 regions above target</small></span><span class="check-status status-watch">REVIEW</span><span class="check-scope">p95</span></div>
                 <div class="check-row"><span class="check-mark check-ok">✓</span><span class="check-name"><b>Capacity headroom</b><small>Average spare capacity</small></span><span class="check-status status-ok">ON TRACK</span><span class="check-scope">28%</span></div>
                 <div class="check-row"><span class="check-mark check-watch">!</span><span class="check-name"><b>Open alerts</b><small>Across 2 cloud regions</small></span><span class="check-status status-watch">3 OPEN</span><span class="check-scope">2</span></div>
               </div></article>
             <article class="panel signals-panel" id="signals"><div class="panel-heading"><div><div class="section-kicker">RECENT SIGNALS</div><h2>Needs attention</h2></div><span class="signal-icon">↗</span></div><p class="panel-subtitle">Sample events from the operations timeline.</p><div class="signal-card"><span class="signal-number signal-alert">!</span><div><b>Elevated latency</b><p>Frankfurt · p95 above target · 6 min ago</p></div></div><div class="signal-card"><span class="signal-number signal-alert">!</span><div><b>Capacity pressure</b><p>N. Virginia · headroom below 20% · 14 min ago</p></div></div><div class="signal-card"><span class="signal-number signal-muted">↻</span><div><b>Failover completed</b><p>Singapore · traffic recovered · 21 min ago</p></div></div><div class="signal-note"><span>✦</span> Sample operational data. Connect telemetry sources for live status.</div></article>
           </section>
-          <footer class="page-footer"><span>cloudAtlas <span class="footer-separator">·</span> Track regions. Keep operations steady.</span><span>Illustrative data for product exploration <span class="footer-separator">·</span> <a href="#top">Back to top ↑</a></span></footer>
+          <footer class="page-footer"><span>cloudAtlas <span class="footer-separator">·</span> Track regions. Keep operations steady.</span><span>Illustrative operations and posture data <span class="footer-separator">·</span> <a href="#top">Back to top ↑</a></span></footer>
         </div>
       </main>
     </div>

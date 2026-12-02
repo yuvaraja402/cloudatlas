@@ -1,13 +1,13 @@
 # cloudAtlas
 
-An interactive, vendor-neutral dashboard concept for exploring multi cloud, multi region infrastructure and keeping operations in check.
+An interactive, vendor-neutral dashboard concept for exploring multi-cloud, multi-region infrastructure and keeping operations in check.
 
 ## Run locally
 
-Open `index.html` in a browser, or serve the folder:
+Open `index.html` in a browser, or serve this folder:
 
 ```sh
-python3 -m http.server 4173 --directory cloudAtlas
+python3 -m http.server 4173
 ```
 
 Then visit `http://127.0.0.1:4173`.
@@ -16,13 +16,14 @@ Then visit `http://127.0.0.1:4173`.
 
 The `pages.yml` workflow deploys the static site to GitHub Pages when changes are pushed to `main` or when started manually from GitHub Actions.
 
-## What is in the preview
+## Preview features
 
-- A world overview with provider filters and searchable region markers.
-- Region profiles with provider, availability zones, workload counts, latency, and sample alerts.
-- Cross-provider operational checks and a regional signal timeline.
-- A downloadable text summary of the sample footprint.
+- Searchable map with provider filters and co-located cloud regions grouped at their real map positions.
+- Provider region IDs and official display names checked against AWS, Google Cloud, and Azure public region catalogs.
+- Sample operations profile for each plotted region.
+- Six-pillar architecture posture view with cloud comparison and reusable resilience patterns.
+- Operational checks, a sample regional signal timeline, and a downloadable summary.
 
-## Data notes
+## Data and source notes
 
-This is a front end concept preview. The plotted region examples and operational telemetry are sample data; the overview figures are illustrative, not a live inventory or real service status. A production version would connect to provider APIs and monitoring, incident, and deployment systems, with source links and update times attached to each signal.
+Region identities and provider display names are checked against the official catalogs: [AWS Regions](https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html), [Google Cloud locations](https://docs.cloud.google.com/infrastructure-manager/docs/locations), and [Azure regions](https://learn.microsoft.com/en-us/azure/reliability/regions-list). Map coordinates indicate the published region metro or a clearly labeled approximate map point; they do not identify a data-center address. Decorative route arcs do not represent live network connectivity. Availability zone counts, workloads, latency, alerts, operational status, and architecture pillar percentages are illustrative sample data, not a live inventory, vendor assessment, certification, or real service status. The six pillar names follow the [AWS Well-Architected Framework](https://docs.aws.amazon.com/wellarchitected/latest/userguide/waf.html), and are used as a cross-cloud checklist lens.
