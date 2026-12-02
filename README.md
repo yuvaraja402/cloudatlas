@@ -1,6 +1,6 @@
 # cloudAtlas
 
-An interactive concept dashboard for exploring multi cloud, multi region infrastructure. Built as a portfolio concept for infrastructure research around ClickHouse and the CNCF cloud native ecosystem.
+An interactive, vendor-neutral dashboard concept for exploring multi cloud, multi region infrastructure and keeping operations in check.
 
 ## Run locally
 
@@ -19,10 +19,10 @@ The `pages.yml` workflow deploys the static site to GitHub Pages when changes ar
 ## What is in the preview
 
 - A world overview with provider filters and searchable region markers.
-- Region profiles with provider, availability zone, and sample cloud native stack details.
-- A short list of CNCF projects and example platform signals.
+- Region profiles with provider, availability zones, workload counts, latency, and sample alerts.
+- Cross-provider operational checks and a regional signal timeline.
 - A downloadable text summary of the sample footprint.
 
 ## Data notes
 
-This is a front end concept preview. The plotted region examples and infrastructure associations are sample data; the overview figures are illustrative. They are not a live inventory, and the project list does not claim to describe ClickHouse's actual production stack. A production version would ingest versioned cloud provider region data and CNCF Landscape project metadata, then attach explicit source links and update times to every claim.
+This is a front end concept preview. The plotted region examples and operational telemetry are sample data; the overview figures are illustrative, not a live inventory or real service status. A production version would connect to provider APIs and monitoring, incident, and deployment systems, with source links and update times attached to each signal.
